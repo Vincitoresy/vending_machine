@@ -17,5 +17,13 @@ git commit -m "Add selectable payment methods"
 
 git push origin home_work_25
 git checkout master
+git status
 git merge home_work_25
+git status
+git commit -m "Merge home_work_25 into master"
+git status
+git push origin master
+
+git add commands.txt
+git commit -m "Complete Git commands log"
 git push origin master
