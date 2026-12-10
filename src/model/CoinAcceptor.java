@@ -16,4 +16,9 @@ public class CoinAcceptor implements PaymentAcceptor {
     public void setAmount(int amount) {
         this.amount = amount;
     }
+
+    @Override
+    public void replenishBalance() {
+        amount += 10;
+    }
 }

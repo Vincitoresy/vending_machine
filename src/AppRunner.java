@@ -13,7 +13,7 @@ public class AppRunner {
 
     private static boolean isExit = false;
 
-    private AppRunner() {
+    private AppRunner(PaymentAcceptor paymentAcceptor) {
         products.addAll(new Product[]{
                 new Water(ActionLetter.B, 20),
                 new CocaCola(ActionLetter.C, 50),
@@ -22,11 +22,12 @@ public class AppRunner {
                 new Mars(ActionLetter.F, 80),
                 new Pistachios(ActionLetter.G, 130)
         });
-        paymentAcceptor = new CoinAcceptor(100);
+
+        this.paymentAcceptor = paymentAcceptor;
     }
 
-    public static void run() {
-        AppRunner app = new AppRunner();
+    public static void run(PaymentAcceptor paymentAcceptor) {
+        AppRunner app = new AppRunner(paymentAcceptor);
         while (!isExit) {
             app.startSimulation();
         }
@@ -36,7 +37,7 @@ public class AppRunner {
         print("В автомате доступны:");
         showProducts(products);
 
-        print("Монет на сумму: " + paymentAcceptor.getAmount());
+        print("Баланс: " + paymentAcceptor.getAmount());
 
         UniversalArray<Product> allowProducts = new UniversalArrayImpl<>();
         allowProducts.addAll(getAllowedProducts().toArray());
@@ -56,10 +57,15 @@ public class AppRunner {
 
     private void chooseAction(UniversalArray<Product> products) {
         showActions(products);
+        print(" a - Пополнить баланс");
         print(" h - Выйти");
         String action = fromConsole().substring(0, 1);
         if ("h".equalsIgnoreCase(action)) {
             isExit = true;
+            return;
+        }
+        if ("a".equalsIgnoreCase(action)) {
+            paymentAcceptor.replenishBalance();
             return;
         }
         try {
