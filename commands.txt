@@ -1,0 +1,3 @@
+git status
+git add commands.txt
+git commit -m "Add Git commands log"
