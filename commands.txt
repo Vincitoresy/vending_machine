@@ -1,3 +1,6 @@
 git status
 git add commands.txt
 git commit -m "Add Git commands log"
+git diff
+git add src/AppRunner.java commands.txt
+git commit -m "Fix exit action handling"
