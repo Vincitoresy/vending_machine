@@ -14,3 +14,8 @@ git commit -m "Use payment acceptor interface"
 
 git add src/Main.java src/AppRunner.java src/model/PaymentAcceptor.java src/model/CoinAcceptor.java src/model/CardAcceptor.java commands.txt
 git commit -m "Add selectable payment methods"
+
+git push origin home_work_25
+git checkout master
+git merge home_work_25
+git push origin master
