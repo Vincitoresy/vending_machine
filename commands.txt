@@ -8,3 +8,6 @@ git commit -m "Fix exit action handling"
 
 git add src/model/PaymentAcceptor.java src/model/CoinAcceptor.java commands.txt
 git commit -m "Add payment acceptor interface"
+
+git add src/AppRunner.java commands.txt
+git commit -m "Use payment acceptor interface"
